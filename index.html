@@ -1,684 +1,411 @@
 <!DOCTYPE html>
-<html class="light" lang="en"><head>
+<html lang="en">
+<head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Shaik Irfan Mohiddin | Portfolio</title>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            "colors": {
-                    "inverse-surface": "#0b0f10",
-                    "error-dim": "#4e0309",
-                    "primary": "#4c6078",
-                    "error": "#9f403d",
-                    "error-container": "#fe8983",
-                    "surface-bright": "#f7f9fb",
-                    "secondary-fixed": "#d5e3fc",
-                    "on-error": "#fff7f6",
-                    "primary-fixed-dim": "#c2d6f3",
-                    "tertiary-fixed": "#dbdefe",
-                    "surface-container-low": "#f0f4f7",
-                    "on-primary-fixed-variant": "#4a5d75",
-                    "tertiary-fixed-dim": "#ccd0ef",
-                    "surface": "#f7f9fb",
-                    "tertiary-container": "#dbdefe",
-                    "on-secondary-container": "#455367",
-                    "secondary-fixed-dim": "#c7d5ed",
-                    "surface-container": "#e8eff3",
-                    "inverse-primary": "#cadefb",
-                    "background": "#f7f9fb",
-                    "on-tertiary": "#faf8ff",
-                    "surface-tint": "#4c6078",
-                    "inverse-on-surface": "#9a9d9f",
-                    "surface-container-lowest": "#ffffff",
-                    "secondary": "#526074",
-                    "surface-dim": "#cfdce3",
-                    "on-primary-container": "#40536b",
-                    "on-background": "#2a3439",
-                    "on-surface-variant": "#566166",
-                    "primary-container": "#d1e4ff",
-                    "secondary-container": "#d5e3fc",
-                    "on-tertiary-fixed-variant": "#545873",
-                    "surface-container-highest": "#d9e4ea",
-                    "primary-fixed": "#d1e4ff",
-                    "on-error-container": "#752121",
-                    "surface-variant": "#d9e4ea",
-                    "on-secondary": "#f8f8ff",
-                    "secondary-dim": "#465468",
-                    "on-tertiary-fixed": "#383c55",
-                    "outline-variant": "#a9b4b9",
-                    "on-secondary-fixed": "#324053",
-                    "primary-dim": "#41546c",
-                    "on-secondary-fixed-variant": "#4e5c71",
-                    "on-surface": "#2a3439",
-                    "tertiary": "#595d78",
-                    "on-primary": "#f5f7ff",
-                    "surface-container-high": "#e1e9ee",
-                    "tertiary-dim": "#4d526c",
-                    "on-primary-fixed": "#2d4158",
-                    "on-tertiary-container": "#4a4e69",
-                    "outline": "#717c82"
-            },
-            "borderRadius": {
-                    "DEFAULT": "0.125rem",
-                    "lg": "0.25rem",
-                    "xl": "0.5rem",
-                    "full": "0.75rem"
-            },
-            "fontFamily": {
-                    "headline": ["Newsreader", "serif"],
-                    "body": ["Inter", "sans-serif"],
-                    "label": ["Inter", "sans-serif"]
-            }
-          },
-        },
-      }
-    </script>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Shaik Irfan Mohiddin | Full Stack Developer</title>
+<meta name="description" content="Portfolio of Shaik Irfan Mohiddin, B.Tech CSE student at SRM University AP building full stack products, graph-based routing and machine learning systems."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
 <style>
-        body { font-family: 'Inter', sans-serif; }
-        .font-serif { font-family: 'Newsreader', serif; }
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
-        }
-    </style>
-</head>
-<script>
-document.addEventListener("DOMContentLoaded", function(){
-
-// mobile toggle
-const menuBtn = document.getElementById("menuBtn");
-const mobileMenu = document.getElementById("mobileMenu");
-
-menuBtn.addEventListener("click",()=>{
-mobileMenu.classList.toggle("hidden");
-});
-
-// close mobile menu
-document.querySelectorAll(".nav-link").forEach(link=>{
-link.addEventListener("click",()=>{
-mobileMenu.classList.add("hidden");
-});
-});
-
-// scroll spy highlight
-const sections = document.querySelectorAll("section");
-const navLinks = document.querySelectorAll(".nav-link");
-
-window.addEventListener("scroll",()=>{
-
-let current = "";
-
-sections.forEach(section=>{
-const sectionTop = section.offsetTop - 200;
-const sectionHeight = section.clientHeight;
-
-if(window.scrollY >= sectionTop){
-current = section.getAttribute("id");
-}
-});
-
-navLinks.forEach(link=>{
-link.classList.remove("active");
-
-if(link.getAttribute("href") === "#" + current){
-link.classList.add("active");
-}
-});
-
-});
-
-// navbar shrink
-const navbar = document.getElementById("navbar");
-
-window.addEventListener("scroll",()=>{
-if(window.scrollY > 50){
-navbar.classList.add("shadow-md");
-}else{
-navbar.classList.remove("shadow-md");
-}
-});
-
-// progress bar
-const progress = document.getElementById("progressBar");
-
-window.addEventListener("scroll",()=>{
-const height =
-document.documentElement.scrollHeight -
-document.documentElement.clientHeight;
-
-const scrolled =
-(window.scrollY / height) * 100;
-
-progress.style.width = scrolled + "%";
-});
-
-});
-</script>
-
-<body class="bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary-container">
-
-<!-- Top Navigation Bar -->
-<div id="progressBar" class="fixed top-0 left-0 h-[3px] bg-primary z-[60] w-0"></div>
-
-<nav id="navbar" class="fixed top-0 w-full z-50 bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-xl transition-all duration-300">
-<div class="flex justify-between items-center max-w-7xl mx-auto px-6 md:px-8 py-4">
-
-<div class="font-serif italic text-xl md:text-2xl">
-Shaik Irfan Mohiddin
-</div>
-
-<!-- desktop -->
-<div id="navMenu" class="hidden md:flex items-center space-x-8 font-serif text-lg">
-<a class="nav-link" href="#intro">Intro</a>
-<a class="nav-link" href="#about">About</a>
-<a class="nav-link" href="#skills">Skills</a>
-<a class="nav-link" href="#projects">Projects</a>
-<a class="nav-link" href="#experience">Experience</a>
-<a class="nav-link" href="#certifications">Certifications</a>
-<a class="nav-link" href="#contact">Contact</a>
-</div>
-
-<div class="flex items-center gap-3">
-
-<a class="bg-primary text-on-primary px-6 py-2 rounded-md font-medium hover:bg-primary-dim transition-transform duration-200 active:scale-95 shadow-sm" href="Resume.pdf", target="_blank"> Preview CV </a>
-
-<button id="menuBtn" class="md:hidden">
-<span class="material-symbols-outlined text-3xl">menu</span>
-</button>
-
-</div>
-</div>
-
-<!-- mobile -->
-<div id="mobileMenu" class="hidden md:hidden px-6 pb-6 space-y-4 bg-slate-50 dark:bg-slate-950">
-<a class="block nav-link" href="#intro">Intro</a>
-<a class="block nav-link" href="#about">About</a>
-<a class="block nav-link" href="#skills">Skills</a>
-<a class="block nav-link" href="#projects">Projects</a>
-<a class="block nav-link" href="#experience">Experience</a>
-<a class="block nav-link" href="#certifications">Certifications</a>
-<a class="block nav-link" href="#contact">Contact</a>
-</div>
-</nav>
-<style>
-.nav-link{
-position:relative;
-color:#6b7280;
-transition:.3s;
-}
-
-.nav-link:hover{
-color:#111827;
-}
-
-.nav-link::after{
-content:"";
-position:absolute;
-bottom:-6px;
-left:0;
-width:0%;
-height:2px;
-background:#4c6078;
-transition:.3s;
-}
-
-.nav-link.active{
-color:#111827;
-font-weight:600;
-}
-
-.nav-link.active::after{
-width:100%;
-}
+:root{--bg:#eef1ee;--panel:#fff;--ink:#14201c;--mute:#55635d;--line:#cdd6d0;--acc:#1f4fff;--acc2:#0b8f6a;--soft:#e2e8e4}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1512;--panel:#17201c;--ink:#e8efeb;--mute:#97a69e;--line:#2a3730;--acc:#7d9bff;--acc2:#4ddba9;--soft:#1d2823}}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font:17px/1.65 'Instrument Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.08;letter-spacing:-.02em}
+a{color:inherit}.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+section{padding:88px 0}h2{font-size:clamp(30px,4vw,46px);margin-bottom:12px}
+.lead{color:var(--mute);max-width:60ch;margin-bottom:40px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc2);z-index:60}
+nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px;gap:16px}
+.logo{font:800 19px 'Bricolage Grotesque';text-decoration:none}
+.links{display:flex;gap:22px;font-size:15px}.links a{text-decoration:none;color:var(--mute);padding:4px 0;border-bottom:2px solid transparent}
+.links a:hover,.links a.on{color:var(--ink);border-color:var(--acc)}
+.btn{display:inline-block;padding:11px 20px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;border:1px solid var(--ink);cursor:pointer;font-size:16px;font-family:inherit}
+.btn.alt{background:none;color:var(--ink);border-color:var(--line)}
+#mb{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 12px;font-size:15px}
+@media(max-width:860px){.links{display:none;position:absolute;top:62px;left:0;right:0;flex-direction:column;background:var(--bg);padding:16px 24px;border-bottom:1px solid var(--line)}.links.open{display:flex}#mb{display:block}.cv{display:none}}
+/* hero */
+.hero{padding:72px 0 64px}.hg{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+@media(max-width:900px){.hg{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(42px,6.4vw,80px);font-weight:800}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p{color:var(--mute);font-size:19px;max-width:52ch;margin:22px 0 28px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px}
+.chip{font-size:14px;padding:4px 12px;border:1px solid var(--line);border-radius:99px;color:var(--mute)}
+.lab{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;box-shadow:0 18px 40px -24px rgba(0,0,0,.35)}
+.lab h3{font-size:20px}.lab small{display:block;color:var(--mute);font-size:13.5px;margin:4px 0 14px}
+.sl{display:grid;grid-template-columns:78px 1fr 44px;gap:10px;align-items:center;font-size:14px;margin:7px 0}
+.sl output{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.pr{margin:12px 0 0;border-top:1px solid var(--line);padding-top:14px}
+.pb{display:grid;grid-template-columns:84px 1fr 48px;gap:10px;align-items:center;font-size:14.5px;margin:8px 0}
+.pb i{display:block;height:10px;border-radius:5px;background:var(--soft);overflow:hidden}
+.pb b{display:block;height:100%;background:var(--acc2);width:0;transition:width .35s}
+.pb:first-child b{background:var(--acc)}
+.pb span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+/* metrics */
+.met{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.met div{padding:26px 20px;border-left:1px solid var(--line)}.met div:first-child{border-left:0}
+.met b{font:800 38px 'Bricolage Grotesque';display:block}.met span{color:var(--mute);font-size:15px}
+@media(max-width:700px){.met{grid-template-columns:1fr 1fr}.met div:nth-child(3){border-left:0}.met div:nth-child(n+3){border-top:1px solid var(--line)}}
+/* about+stack */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}@media(max-width:800px){.two{grid-template-columns:1fr}}
+.two p+p{margin-top:14px}.q{font:600 26px/1.25 'Bricolage Grotesque';letter-spacing:-.01em}
+.stk{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel)}
+@media(max-width:800px){.stk{grid-template-columns:1fr}}
+.stk div{padding:24px;border-left:1px solid var(--line)}.stk div:first-child{border-left:0}
+@media(max-width:800px){.stk div{border-left:0;border-top:1px solid var(--line)}.stk div:first-child{border-top:0}}
+.stk h3{font-size:21px;margin-bottom:10px}.stk li{list-style:none;padding:3px 0;color:var(--mute)}
+.stk li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc2);margin-right:10px}
+/* projects */
+.pj{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;padding:44px 0;border-top:1px solid var(--line)}
+.pj:nth-child(even) .pi{order:2}@media(max-width:800px){.pj{grid-template-columns:1fr}.pj:nth-child(even) .pi{order:0}}
+.pi{border-radius:12px;overflow:hidden;background:var(--soft);border:1px solid var(--line)}
+.pi img{width:100%;height:320px;object-fit:cover;display:block;transition:transform .4s}.pi:hover img{transform:scale(1.04)}
+.tag{font-size:14px;color:var(--acc);font-weight:600}
+.pj h3{font-size:34px;margin:6px 0 10px}.pj p{color:var(--mute)}
+.cs{margin:16px 0;display:grid;gap:10px}.cs div{display:grid;grid-template-columns:84px 1fr;gap:12px;font-size:15.5px}.cs b{color:var(--ink)}
+.cs span{color:var(--mute)}
+.ph{display:flex;align-items:center;justify-content:center;height:320px;font:800 40px 'Bricolage Grotesque';color:var(--mute);text-align:center;padding:20px}
+/* timeline etc */
+.tl{border-left:2px solid var(--acc);padding-left:26px;max-width:760px}
+.tl h3{font-size:24px}.tl .m{color:var(--acc);font-weight:600}.tl p{color:var(--mute);margin-top:8px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:800px){.g3{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card h3{font-size:19px}.card small{color:var(--mute);display:block}.card a{color:var(--acc);font-weight:600;font-size:15px}
+/* contact */
+form{display:grid;gap:14px}
+input:not([type=range]),textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit}
+label{font-size:14px;color:var(--mute);display:block;margin-bottom:4px}
+.ct a{display:block;padding:6px 0;font-weight:600}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mute);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media(prefers-reduced-motion:no-preference){.hero .wrap>*{animation:up .7s both}@keyframes up{from{opacity:0;transform:translateY(14px)}}}
+.id{display:inline-flex;gap:16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 18px 12px 12px;margin-bottom:26px;transform:rotate(-1.6deg);box-shadow:0 14px 30px -20px rgba(0,0,0,.4)}
+.id img{width:92px;height:116px;object-fit:cover;border-radius:9px;background:var(--soft)}
+.id b{display:block;font:800 21px 'Bricolage Grotesque';line-height:1.15}.id span{display:block;font-size:14px;color:var(--mute)}
+.id i{display:inline-block;margin-top:8px;font-style:normal;font-size:12.5px;font-weight:600;color:var(--acc2);border:1px solid var(--acc2);border-radius:99px;padding:1px 10px}
+.tabs{display:flex;gap:6px;margin-bottom:14px;background:var(--soft);padding:4px;border-radius:10px}
+.tabs button{flex:1;border:0;background:none;color:var(--mute);padding:8px;border-radius:7px;font:600 14.5px 'Instrument Sans';cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.rt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:8px}.rt select{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit;font-size:15px}
+#map{width:100%;height:auto;display:block;background:var(--soft);border-radius:10px}
+.e{stroke:var(--line);stroke-width:2}.e.on{stroke:var(--acc);stroke-width:4.5;stroke-linecap:round}
+.nd{fill:var(--panel);stroke:var(--ink);stroke-width:2}.nd.on{fill:var(--acc2);stroke:var(--acc2)}
+#map text{fill:var(--ink);font-size:10px;font-family:'Instrument Sans'}
+.sm{padding:6px 14px;font-size:14px}
+.flag{border:2px solid var(--acc);border-radius:16px;padding:32px;background:var(--panel);margin:8px 0 24px}
+.badge{display:inline-block;background:var(--acc);color:var(--bg);font-size:13px;font-weight:600;padding:2px 12px;border-radius:99px;margin-bottom:10px}
+#map [data-n]{cursor:pointer}.stp{margin:6px 0 0 18px;color:var(--mute);font-size:14.5px}
+.cert{background:none;border:0;padding:0;margin-top:4px;color:var(--acc);font:600 15px 'Instrument Sans';cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.glass{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:rgba(12,22,18,.38);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4)}
+.glass[hidden]{display:none}
+.gb{width:min(920px,100%);height:min(86vh,740px);display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:30px;color:#14201c;
+ background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.22));border:1px solid rgba(255,255,255,.65);
+ box-shadow:0 34px 80px -24px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.8),inset 0 -12px 30px rgba(255,255,255,.12);
+ backdrop-filter:blur(26px) saturate(1.7);-webkit-backdrop-filter:blur(26px) saturate(1.7)}
+.gh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 8px 0}
+.gh b{font:800 19px 'Bricolage Grotesque'}.gh div{display:flex;gap:8px;align-items:center}
+.gh a,.gh button{font:600 14px 'Instrument Sans';color:inherit;text-decoration:none;padding:7px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.35);cursor:pointer}
+.gh a:hover,.gh button:hover{background:rgba(255,255,255,.65)}
+.gb iframe{flex:1;width:100%;border:0;border-radius:20px;background:#fff}
+@media(prefers-color-scheme:dark){.gb{color:#e8efeb;background:linear-gradient(135deg,rgba(60,84,74,.6),rgba(24,36,31,.4));border-color:rgba(255,255,255,.18)}.gh a,.gh button{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.08)}.gh a:hover,.gh button:hover{background:rgba(255,255,255,.18)}}
+@media(prefers-reduced-motion:no-preference){.glass:not([hidden]) .gb{animation:pop .45s cubic-bezier(.2,1.3,.4,1)}@keyframes pop{from{opacity:0;transform:scale(.86) translateY(18px)}}}
+.gs{flex:1;overflow:auto;padding:0 10px 10px;border-radius:18px}
+.gs .pj{padding:26px 0;gap:28px}.gs .pj h3{font-size:26px}.gs .pi img,.gs .ph{height:220px}
+@media(max-width:800px){.gs .pj{grid-template-columns:1fr}}
 </style>
-<!-- Intro (Hero) Section -->
-<section class="relative pt-32 pb-20 md:pt-48 md:pb-32 px-8 overflow-hidden bg-surface" id="intro">
-<div class="max-w-7xl mx-auto grid md:grid-cols-12 gap-12 items-center">
-<div class="md:col-span-7 space-y-8">
-<div class="inline-flex items-center px-4 py-1.5 rounded-full bg-secondary-container text-on-secondary-container text-xs font-semibold tracking-widest uppercase">
-                    B.Tech CSE — SRM University AP
-                </div>
-<h1 class="font-serif text-6xl md:text-8xl text-on-surface leading-tight tracking-tighter">
-                    Full Stack <br/> <span class="italic text-primary">Developer.</span>
-</h1>
-<p class="text-xl md:text-2xl text-on-surface-variant max-w-xl leading-relaxed font-light">
-                    Building scalable web applications and intelligent systems. Passionate about crafting clean code across the full stack — from RESTful APIs to ML-powered interfaces.
-                </p>
-<div class="flex flex-wrap gap-4 pt-4">
-<a class="bg-primary text-on-primary px-8 py-4 rounded-md font-medium text-lg hover:bg-primary-dim transition-all" href="#projects">
-                        View Projects
-                    </a>
-<a class="border border-outline px-8 py-4 rounded-md font-medium text-lg hover:bg-surface-container-low transition-all" href="#contact">
-                        Contact Me
-                    </a>
+</head>
+<body>
+<div id="bar"></div>
+<nav><div class="wrap">
+<a class="logo" href="#top">Shaik Irfan Mohiddin</a>
+<div class="links" id="links">
+<a href="#demo">Live Demo</a><a href="#about">About</a><a href="#stack">Stack</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a>
 </div>
-</div>
-<div class="md:col-span-5 relative">
-<div class="aspect-[4/5] rounded-xl overflow-hidden shadow-2xl bg-surface-container flex items-center justify-center">
-  <img alt="Profile Picture" class="object-cover w-full h-full" src="resume_picture.jpeg"/>
-</div>
-<div class="absolute -bottom-8 -left-8 w-48 h-48 bg-primary-container/20 rounded-full blur-3xl -z-10"></div>
-</div>
-</div>
-</section>
+<div class="row"><a class="btn cv" href="Resume.pdf" target="_blank" rel="noopener">Resume</a><button id="mb" aria-label="Menu">Menu</button></div>
+</div></nav>
 
-<!-- About Me Section -->
-<section class="py-24 px-8 bg-surface-container-low" id="about">
-<div class="max-w-7xl mx-auto grid md:grid-cols-12 gap-16">
-<div class="md:col-span-4">
-<h2 class="font-serif text-4xl text-on-surface sticky top-32">The Story <span class="text-outline-variant italic">&amp; Approach</span></h2>
-</div>
-<div class="md:col-span-8 space-y-12">
-<div class="space-y-6">
-<p class="font-serif text-3xl text-on-surface leading-snug">
-                        I believe great software is built at the intersection of logic and curiosity — where clean code meets real-world impact.
-                    </p>
-<div class="grid md:grid-cols-2 gap-8 text-on-surface-variant leading-relaxed text-lg">
-<p>
-                            I'm B.Tech Computer Science student at SRM University AP with hands-on experience in full stack web development. My journey began with a love for problem-solving, which led me to build real projects — from community portals to ML-powered advisory tools.
-                        </p>
-<p>
-                            I've interned at Edunet Foundation as a Full Stack Web Developer, where I built responsive applications using Node.js, Express.js, and MongoDB. I bring both technical depth and a drive for clean, purposeful code to every project I take on.
-                        </p>
-</div>
-</div>
-<!-- Stats Block -->
-<div class="p-12 bg-surface-container-highest rounded-xl">
-<div class="grid grid-cols-2 md:grid-cols-3 gap-8 text-center">
-<div class="space-y-1">
-<div class="text-4xl font-serif text-primary">7.9</div>
-<div class="text-xs uppercase tracking-widest text-on-surface-variant">CGPA</div>
-</div>
-<div class="space-y-1">
-<div class="text-4xl font-serif text-primary">2+</div>
-<div class="text-xs uppercase tracking-widest text-on-surface-variant">Projects Built</div>
-</div>
-
-<div class="space-y-1">
-<div class="text-4xl font-serif text-primary">1</div>
-<div class="text-xs uppercase tracking-widest text-on-surface-variant">Internship</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<!-- Skills Section (Bento Grid) -->
-<section class="py-24 px-8 bg-surface" id="skills">
-<div class="max-w-7xl mx-auto space-y-16">
-<div class="flex justify-between items-end">
-<h2 class="font-serif text-5xl text-on-surface">Core Competencies</h2>
-<p class="text-on-surface-variant max-w-sm text-right">Technical pillars that define my approach to building full stack and ML-driven applications.</p>
-</div>
-<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
-<!-- Skill 1 -->
-<div class="md:col-span-2 p-8 bg-surface-container-lowest rounded-xl shadow-[0px_12px_32px_rgba(42,52,57,0.04)] hover:shadow-[0px_12px_32px_rgba(42,52,57,0.08)] transition-all">
-<span class="material-symbols-outlined text-4xl text-primary mb-4">code</span>
-<h3 class="font-serif text-2xl text-on-surface mb-2">Web Development</h3>
-<p class="text-on-surface-variant leading-relaxed">Building responsive, full stack applications with Node.js, Express.js, MongoDB, HTML, CSS, and JavaScript — from REST APIs to dynamic UI components.</p>
-</div>
-<!-- Skill 2 -->
-<div class="p-8 bg-surface-container-lowest rounded-xl shadow-[0px_12px_32px_rgba(42,52,57,0.04)] hover:shadow-[0px_12px_32px_rgba(42,52,57,0.08)] transition-all">
-<span class="material-symbols-outlined text-4xl text-primary mb-4">psychology</span>
-<h3 class="font-serif text-2xl text-on-surface mb-2">Machine Learning</h3>
-<p class="text-on-surface-variant leading-relaxed">Training and deploying ML models using scikit-learn, pandas, and NumPy with Flask-powered web interfaces.</p>
-</div>
-<!-- Skill 3 -->
-<div class="p-8 bg-surface-container-lowest rounded-xl shadow-[0px_12px_32px_rgba(42,52,57,0.04)] hover:shadow-[0px_12px_32px_rgba(42,52,57,0.08)] transition-all">
-<span class="material-symbols-outlined text-4xl text-primary mb-4">storage</span>
-<h3 class="font-serif text-2xl text-on-surface mb-2">Database & APIs</h3>
-<p class="text-on-surface-variant leading-relaxed">Designing and managing MongoDB databases, performing CRUD operations and integrating third-party APIs like SendGrid and OpenWeatherMap.</p>
-</div>
-<!-- Skill 4 -->
-<div class="p-8 bg-surface-container-lowest rounded-xl shadow-[0px_12px_32px_rgba(42,52,57,0.04)] hover:shadow-[0px_12px_32px_rgba(42,52,57,0.08)] transition-all">
-<span class="material-symbols-outlined text-4xl text-primary mb-4">terminal</span>
-<h3 class="font-serif text-2xl text-on-surface mb-2">Languages & Tools</h3>
-<p class="text-on-surface-variant leading-relaxed">Proficient in C++, Java, Python, and SQL. Strong foundation in DSA and OOP principles.</p>
-</div>
-<!-- Skill 5 -->
-<div class="md:col-span-3 p-8 bg-surface-container-lowest rounded-xl shadow-[0px_12px_32px_rgba(42,52,57,0.04)] hover:shadow-[0px_12px_32px_rgba(42,52,57,0.08)] transition-all">
-<div class="flex flex-col md:flex-row gap-8">
-<div class="flex-1">
-<span class="material-symbols-outlined text-4xl text-primary mb-4">rocket_launch</span>
-<h3 class="font-serif text-2xl text-on-surface mb-2">Development Practices</h3>
-<p class="text-on-surface-variant leading-relaxed">Writing production-ready code with Git version control, agile workflows, code reviews, and performance optimization.</p>
-</div>
-<div class="flex-1 flex items-center gap-4 flex-wrap">
-<span class="px-4 py-2 bg-tertiary-container text-on-tertiary-container rounded-full text-sm">Git & GitHub</span>
-<span class="px-4 py-2 bg-tertiary-container text-on-tertiary-container rounded-full text-sm">Agile Workflows</span>
-<span class="px-4 py-2 bg-tertiary-container text-on-tertiary-container rounded-full text-sm">Code Reviews</span>
-<span class="px-4 py-2 bg-tertiary-container text-on-tertiary-container rounded-full text-sm">REST APIs</span>
-<span class="px-4 py-2 bg-tertiary-container text-on-tertiary-container rounded-full text-sm">Flask</span>
-<span class="px-4 py-2 bg-tertiary-container text-on-tertiary-container rounded-full text-sm">React.js (Familiar)</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<!-- Projects (Case Studies) Section -->
-<section class="py-24 px-8 bg-surface-container" id="projects">
-<div class="max-w-7xl mx-auto space-y-16">
-<div class="flex flex-col md:flex-row justify-between md:items-center gap-8">
-<h2 class="font-serif text-5xl text-on-surface">Selected Projects</h2>
-<div class="h-px bg-outline-variant/30 flex-grow mx-8 hidden md:block"></div>
-<p class="text-on-surface-variant uppercase tracking-widest text-sm font-semibold">Impact Over Output</p>
-</div>
-<div class="space-y-24">
-<!-- Project 1 -->
-<div class="grid md:grid-cols-2 gap-16 items-center group">
-<div class="order-2 md:order-1 space-y-6">
-<span class="text-primary font-bold tracking-widest text-xs uppercase">Python · Flask · scikit-learn · OpenWeatherMap API</span>
-<h3 class="font-serif text-4xl text-on-surface leading-tight">Smart Crop Advisory System</h3>
-<p class="text-on-surface-variant text-lg leading-relaxed">
-                            An ML-powered web application that recommends the best crop to grow based on soil parameters (N, P, K, pH) and real-time weather data fetched via the OpenWeatherMap API.
-                        </p>
-<div class="space-y-4">
-<div class="flex items-center gap-4">
-<span class="w-12 h-px bg-primary"></span>
-<span class="text-on-surface font-semibold">Random Forest Classifier trained on 2,200+ records across 22 crop types.</span>
-</div>
-<div class="flex items-center gap-4">
-<span class="w-12 h-px bg-primary"></span>
-<span class="text-on-surface font-semibold">Dual recommendation modes — manual input & live city-based weather.</span>
-</div>
-<div class="flex items-center gap-4">
-<span class="w-12 h-px bg-primary"></span>
-<span class="text-on-surface font-semibold">Top-3 predictions with confidence probabilities and feature importance charts.</span>
-</div>
-</div>
-<a class="inline-flex items-center gap-2 text-primary font-medium hover:underline" href="https://github.com/irfanmohiddin/Smart-Crop-Advisory-System" target="_blank">
-  View on GitHub <span class="material-symbols-outlined text-base">arrow_outward</span>
-</a>
-</div>
-<div class="order-1 md:order-2 overflow-hidden rounded-xl bg-surface-container-lowest">
-
-    <img 
-        style="cursor: pointer; transition: transform 0.3s; border: none; box-shadow: none; width: 100%; height: 340px; object-fit: cover;" 
-        src="new_crop.jpg" alt="Crop Advisory"
-        onmouseover="this.style.transform='scale(1.08)';" 
-        onmouseout="this.style.transform='scale(1)';"
-        onclick="this.style.transform = this.style.transform === 'scale(1.08)' ? 'scale(1)' : 'scale(1.08)';"
-    />
-
-
-</div>
-</div>
-<!-- Project 2 -->
-<div class="grid md:grid-cols-2 gap-16 items-center group">
-<div class="overflow-hidden rounded-xl">
-    <img 
-        style="cursor: pointer; transition: transform 0.3s; border: none; box-shadow: none; width: 100%; height: 340px; object-fit: cover;" 
-        src="elder.jpg" 
-        alt="Elder Care Support Portal"
-        onmouseover="this.style.transform='scale(1.08)';" 
-        onmouseout="this.style.transform='scale(1)';"
-        onclick="this.style.transform = this.style.transform === 'scale(1.08)' ? 'scale(1)' : 'scale(1.08)';"
-    />
-</div>
-<div class="space-y-6">
-<span class="text-primary font-bold tracking-widest text-xs uppercase">Node.js · Express.js · MongoDB · SendGrid API</span>
-<h3 class="font-serif text-4xl text-on-surface leading-tight">Elder Care Support Portal</h3>
-<p class="text-on-surface-variant text-lg leading-relaxed">
-                            A full-stack platform connecting elderly users with volunteers for real-time service requests, built with secure OTP-based authentication and role-based access control.
-                        </p>
-<div class="space-y-4">
-<div class="flex items-center gap-4">
-<span class="w-12 h-px bg-primary"></span>
-<span class="text-on-surface font-semibold">Role-based access for elders and volunteers with request tracking.</span>
-</div>
-<div class="flex items-center gap-4">
-<span class="w-12 h-px bg-primary"></span>
-<span class="text-on-surface font-semibold">Secure email OTP authentication via SendGrid API.</span>
-</div>
-<div class="flex items-center gap-4">
-<span class="w-12 h-px bg-primary"></span>
-<span class="text-on-surface font-semibold">MongoDB CRUD operations and volunteer badge system.</span>
-</div>
-</div>
-<div class="flex justify-center mt-2"></div>
-    <a class="inline-flex items-center gap-2 text-primary font-medium hover:underline" href="https://github.com/irfanmohiddin/eldercareportal" target="_blank">
-        View on GitHub <span class="material-symbols-outlined text-base">arrow_outward</span>
-    </a>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<!-- Experience Section (Timeline) -->
-<section class="py-24 px-8 bg-surface" id="experience">
-<div class="max-w-4xl mx-auto space-y-16">
-<h2 class="font-serif text-5xl text-on-surface text-center">Professional Tenure</h2>
-<div class="space-y-12 relative before:absolute before:left-0 md:before:left-1/2 before:top-0 before:bottom-0 before:w-px before:bg-outline-variant/30">
-<!-- Role 1 -->
-<div class="relative flex flex-col md:flex-row gap-8 md:gap-0 items-start">
-<div class="md:w-1/2 md:pr-12 md:text-right">
-<div class="font-serif text-2xl text-on-surface">Full Stack Web Developer Intern</div>
-<div class="text-primary font-medium">Edunet Foundation</div>
-<div class="text-sm text-on-surface-variant mt-1 italic">2025</div>
-</div>
-<div class="absolute left-[-4px] md:left-1/2 md:translate-x-[-50%] w-2 h-2 rounded-full bg-primary ring-4 ring-surface"></div>
-<div class="md:w-1/2 md:pl-12 pt-1 md:pt-0">
-<p class="text-on-surface-variant leading-relaxed">Developed responsive web applications using HTML, CSS, JavaScript, Node.js, and Express.js with RESTful APIs and dynamic UI components. Managed MongoDB databases with CRUD operations and implemented secure OTP-based authentication. Participated in code reviews and agile workflows.</p>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<!-- Education Section -->
-<section class="py-24 px-8 bg-surface-container-low" id="education">
-<div class="max-w-7xl mx-auto space-y-12">
-<h2 class="font-serif text-center text-4xl text-on-surface">Academic Background</h2>
-<div class="grid md:grid-cols-3 gap-6">
-<div class="bg-surface-container-lowest px-8 py-6 rounded-lg shadow-sm space-y-2">
-<div class="text-xs uppercase tracking-widest text-on-surface-variant">2024 — 2028</div>
-<div class="font-serif text-xl text-on-surface">B.Tech Computer Science</div>
-<div class="text-primary font-medium">SRM University AP</div>
-</div>
-<div class="bg-surface-container-lowest px-8 py-6 rounded-lg shadow-sm space-y-2">
-<div class="text-xs uppercase tracking-widest text-on-surface-variant">2022 — 2024</div>
-<div class="font-serif text-xl text-on-surface">Class 12th (ISC)</div>
-<div class="text-primary font-medium">Loyola Public School</div>
-</div>
-<div class="bg-surface-container-lowest px-8 py-6 rounded-lg shadow-sm space-y-2">
-<div class="text-xs uppercase tracking-widest text-on-surface-variant">2021 — 2022</div>
-<div class="font-serif text-xl text-on-surface">Class 10th (ICSE)</div>
-<div class="text-primary font-medium">Loyola Public School</div>
-</div>
-</div>
-</div>
-</section>
-
-<!-- Certifications Section -->
-<section class="py-24 px-8 bg-surface" id="certifications">
-<div class="max-w-7xl mx-auto space-y-12">
-<h2 class="font-serif text-center text-4xl text-on-surface">Credentials &amp; Certifications</h2>
-<div class="flex flex-wrap justify-center gap-6">
-<div class="bg-surface-container-lowest px-8 py-6 rounded-lg flex items-center gap-4 shadow-sm">
-<span class="material-symbols-outlined text-primary">verified</span>
+<header class="hero" id="top"><div class="wrap hg">
 <div>
-  <div class="font-semibold text-on-surface">Full Stack Web Development</div>
-  <div class="text-sm text-on-surface-variant">Edunet Foundation Internship</div>
-<button class="text-sm text-primary font-medium" onclick="window.open('https://drive.google.com/file/d/1j9iyLO7u9uEKD1qn4Y6g03fqv4doe9M6/view', '_blank')">View Certificate</button>
+<div class="id"><img src="resume_picture.jpeg" alt="Portrait of Shaik Irfan Mohiddin"/><div><b>Shaik Irfan<br>Mohiddin</b><span>B.Tech CSE, SRM University AP</span><i>Open to internships</i></div></div>
+<h1>I built a navigator <em>for my own campus.</em></h1>
+<p>SRMAP NAV is my own project, made for the campus I study on. Try it on the right: pick two places and watch the route appear. I also build with machine learning and full stack tools.</p>
+<div class="row"><a class="btn" href="#srmap">See SRMAP NAV</a><a class="btn alt" href="#contact">Hire me for an internship</a></div>
+<div class="chips"><span class="chip">Graph algorithms</span><span class="chip">Java</span><span class="chip">React</span><span class="chip">Node.js</span><span class="chip">MongoDB</span><span class="chip">Python</span></div>
 </div>
+<div class="lab" id="demo" aria-label="Live crop prediction demo">
+<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="p2">SRMAP NAV route finder</button><button role="tab" aria-selected="false" data-t="p1">Crop predictor</button></div>
+<div id="p1" hidden><h3>Try a prediction</h3>
+<small>Move the sliders. A lightweight in-browser model ranks crops, the same idea as my Smart Crop Advisory System (which uses a trained Random Forest).</small>
+<div id="sliders"></div>
+<div class="pr" id="out" aria-live="polite"></div></div>
+<div id="p2"><h3>Plan a walk across campus</h3>
+<small>Click two places, or click anywhere on the map and it snaps to the nearest node, like SRMAP NAV's nearest-node detection. This is an illustrative 7-node graph; the real one has 90+.</small>
+<div class="rt"><select id="from" aria-label="From"></select><select id="to" aria-label="To"></select></div>
+<svg id="map" viewBox="0 0 300 190" role="img" aria-label="Campus graph with highlighted route"></svg>
+<div class="row" style="margin-top:10px;align-items:center"><button class="btn alt sm" id="walk">Walk the route</button><button class="btn alt sm" id="swap">Swap</button><label style="margin:0;display:flex;gap:6px;align-items:center"><input type="checkbox" id="wt" style="width:auto"/>Show distances</label></div>
+<div class="pr" id="rout" aria-live="polite"></div></div>
 </div>
-<div class="bg-surface-container-lowest px-8 py-6 rounded-lg flex items-center gap-4 shadow-sm">
-<span class="material-symbols-outlined text-primary">school</span>
+</div></header>
+
+<div class="wrap"><div class="met">
+<div><b>90+</b><span>graph nodes in SRMAP NAV</span></div>
+<div><b>100+</b><span>edges routed with Dijkstra</span></div>
+<div><b>8.14</b><span>CGPA, B.Tech CSE</span></div>
+<div><b>3</b><span>full stack and ML projects</span></div>
+</div></div>
+
+<section id="about"><div class="wrap two">
+<p class="q">Reliable software is software you can prove: tests, load tests and real users.</p>
 <div>
-  <div class="font-semibold text-on-surface">B.Tech Computer Science</div>
-  <div class="text-sm text-on-surface-variant">SRM University AP — 2024–2028</div>
+<p>I'm a third-year Computer Science undergraduate with a competitive programming background and a focus on backend, testing and performance. I like turning a real question into working code, and I validate AI-assisted code with tests before I trust it.</p>
+<p>My strongest project, SRMAP NAV, models my own campus as a graph and routes people across it. Alongside it I have built a crop-recommendation model, a role-based quiz platform and an internship worth of production-style Node.js work. I learn unfamiliar systems quickly and ship reliably.</p>
 </div>
-</div>
-<div class="bg-surface-container-lowest px-8 py-6 rounded-lg flex items-center gap-4 shadow-sm">
-<span class="material-symbols-outlined text-primary">event_available</span>
+</div></section>
+
+<section id="stack" style="padding-top:0"><div class="wrap">
+<h2>What I work with</h2><p class="lead">Grouped by the job each tool does in a project.</p>
+<div class="stk">
+<div><h3>Languages</h3><ul><li>Java, JavaScript</li><li>C++, C, SQL</li><li>Python with scikit-learn and Pandas</li></ul></div>
+<div><h3>Backend and web</h3><ul><li>Node.js, Express.js, REST API design</li><li>React.js, HTML, CSS</li><li>MongoDB, Flask</li></ul></div>
+<div><h3>CS and tooling</h3><ul><li>Data structures, algorithms, OOP</li><li>Automated testing, k6 load testing</li><li>Git, GitHub, ThunderClient, Agile</li></ul></div>
+</div></div></section>
+
+<section id="projects" style="background:var(--soft)"><div class="wrap">
+<h2>Selected projects</h2><p class="lead">SRMAP NAV is my own idea and my main project. The others show the range around it: ML, auth-heavy MERN apps and a community platform.</p>
+
+<article class="pj flag" id="srmap">
+<div class="pi"><img src="srmap_nav.jpg" alt="SRMAP NAV screenshot" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'SRMAP NAV'}))"/></div>
 <div>
-  <div class="font-semibold text-on-surface">SRMAP Discipline Committee</div>
-  <div class="text-sm text-on-surface-variant">Aloha, Infinitus 2026 & events</div>
-  <button class="text-sm text-primary font-medium" onclick="window.open('https://drive.google.com/file/d/1VzG2awZ-jTdmryts5TMfFUAPOS6Qr9Eo/view?usp=drive_link', '_blank')">View Certificate</button>
+<span class="badge">Main project, my own idea</span><br><span class="tag">React, Node.js, Express, MongoDB</span>
+<h3>SRMAP NAV</h3>
+<p>A full-stack campus navigation app with GPS-based location tracking, interactive maps and real-time route generation.</p>
+<div class="cs">
+<div><b>Graph</b><span>Campus modeled as a graph with 90+ nodes and 100+ edges, routed with Dijkstra's shortest-path algorithm.</span></div>
+<div><b>APIs</b><span>REST APIs for routing, nearest-node detection and navigation.</span></div>
+<div><b>Testing</b><span>Automated tests covering the core graph and routing logic.</span></div>
+<div><b>Load</b><span>Backend load-tested with k6 under concurrent traffic, with API performance analyzed as load increased.</span></div>
 </div>
+<div class="row"><a class="btn" href="#top" onclick="document.querySelector('[data-t=p2]').click()">Try the route finder</a><a class="btn alt" href="https://github.com/irfanmohiddin/SRMAP-NAV" target="_blank" rel="noopener">View on GitHub</a></div>
 </div>
-</div>
-</div>
-</section>
+</article>
 
-<!-- Contact Section -->
-<section class="py-24 px-8 bg-surface-container-low" id="contact">
-<div class="max-w-7xl mx-auto">
-<div class="grid md:grid-cols-2 gap-16">
-<div class="space-y-8">
-<h2 class="font-serif text-5xl text-on-surface">Let's start a <span class="italic text-primary">conversation.</span></h2>
-<p class="text-lg text-on-surface-variant leading-relaxed">
-                        Whether you're looking for an intern, want to collaborate on a project, or just want to connect — I'm always open to new opportunities and conversations.
-                    </p>
-<div class="space-y-4 pt-4">
-<div class="flex items-center gap-4 group">
-<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center group-hover:bg-primary transition-colors">
-<span class="material-symbols-outlined text-on-primary-container group-hover:text-on-primary">mail</span>
+<div style="text-align:center;margin-top:8px"><button class="btn" id="allp">View all projects</button></div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+<h2>Experience</h2><p class="lead">Where I applied full stack skills in a team setting.</p>
+<div class="tl">
+<h3>Full Stack Web Developer Intern</h3><div class="m">Edunet Foundation, June to August 2025</div>
+<p>Built full-stack web applications with HTML, CSS, JavaScript, Node.js and Express.js, implementing RESTful APIs and dynamic UI components. Designed MongoDB data models and CRUD operations, and integrated secure OTP-based email-verification authentication. Took part in code reviews and agile workflows, debugging and optimizing features for reliability and performance.</p>
 </div>
+</div></section>
+
+<section id="credentials" style="background:var(--soft)"><div class="wrap">
+<h2>Education and credentials</h2><p class="lead">Academics and verified certificates.</p>
+<div class="g3">
+<div class="card"><small>2024 to 2028</small><h3>B.Tech Computer Science</h3><small>SRM University AP, CGPA 8.14/10</small></div>
+<div class="card"><small>2022 to 2024</small><h3>Class 12 (ISC)</h3><small>Loyola Public School, 375/500</small></div>
+<div class="card"><small>2021 to 2022</small><h3>Class 10 (ICSE)</h3><small>Loyola Public School, 480/600</small></div>
+<div class="card"><h3>Full Stack Web Development</h3><small>Edunet Foundation Internship</small><button class="cert" data-id="1j9iyLO7u9uEKD1qn4Y6g03fqv4doe9M6" data-title="Full Stack Web Development, Edunet Foundation">View certificate</button></div>
+<div class="card"><h3>SRMAP Discipline Committee</h3><small>Aloha, Infinitus 2026 and other events</small><button class="cert" data-id="1VzG2awZ-jTdmryts5TMfFUAPOS6Qr9Eo" data-title="SRMAP Discipline Committee">View certificate</button></div>
+<div class="card"><h3>MongoDB Associate Developer</h3><small>MongoDB Inc</small></div>
+</div></div></section>
+
+<section id="contact"><div class="wrap two">
 <div>
-<div class="text-sm text-on-surface-variant">Email</div>
-<div class="text-lg font-medium">irfanloyola2019@gmail.com</div>
+<h2>Looking for a developer intern?</h2>
+<p class="lead" style="margin-bottom:20px">I'm open to internships, collaborations and conversations about backend, routing and ML projects. I reply to every message.</p>
+<div class="ct">
+<a href="mailto:irfanloyola2019@gmail.com">irfanloyola2019@gmail.com</a>
+<a href="mailto:irfanmohiddin_shaik@srmap.edu.in">irfanmohiddin_shaik@srmap.edu.in</a>
+<a href="https://www.linkedin.com/in/shaik-irfan-mohiddin-537589323/" target="_blank" rel="noopener">LinkedIn</a>
+<a href="https://github.com/irfanmohiddin" target="_blank" rel="noopener">GitHub</a>
+<a href="https://www.instagram.com/sim_268__/" target="_blank" rel="noopener">Instagram</a>
 </div>
 </div>
-<div class="flex items-center gap-4 group">
-<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center group-hover:bg-primary transition-colors">
-<span class="text-on-primary-container group-hover:text-on-primary">
-  <svg xmlns="http://www.w3.org/2000/svg"
-       height="30"
-       width="30"
-       viewBox="0 0 24 24"
-       fill="currentColor">
-    <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M8.34 17V10.5H6V17H8.34M7.17 9.35C7.92 9.35 8.5 8.77 8.5 8.02C8.5 7.27 7.92 6.69 7.17 6.69C6.42 6.69 5.84 7.27 5.84 8.02C5.84 8.77 6.42 9.35 7.17 9.35M18 17V13.25C18 11.61 17.07 10.5 15.66 10.5C14.8 10.5 14.29 10.97 14.08 11.4V10.5H11.75C11.78 11.09 11.75 17 11.75 17H14.08V13.61C14.08 13.43 14.09 13.25 14.15 13.12C14.29 12.77 14.62 12.41 15.15 12.41C15.84 12.41 16.12 12.94 16.12 13.72V17H18Z"/>
-  </svg>
-</span></div>
-<div>
-<div class="text-xl font-semibold text-on-surface-variant">
-    <button class="text-primary font-medium" onclick="window.open('https://www.linkedin.com/in/shaik-irfan-mohiddin-537589323/', '_blank')">LinkedIn</button>
-</div>
-</div>
-</div>
-<div class="flex items-center gap-4 group">
-<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center group-hover:bg-primary transition-colors">
-<span class="text-on-primary-container group-hover:text-on-primary">
-  <svg xmlns="http://www.w3.org/2000/svg" 
-       viewBox="0 0 24 24" 
-       width="30" 
-       height="30" 
-       fill="currentColor">
-    <path d="M7 2C4.24 2 2 4.24 2 7V17C2 19.76 4.24 22 7 22H17C19.76 22 22 19.76 22 17V7C22 4.24 19.76 2 17 2H7M17 4C18.66 4 20 5.34 20 7V17C20 18.66 18.66 20 17 20H7C5.34 20 4 18.66 4 17V7C4 5.34 5.34 4 7 4H17M12 7C9.24 7 7 9.24 7 12C7 14.76 9.24 17 12 17C14.76 17 17 14.76 17 12C17 9.24 14.76 7 12 7M12 9C13.66 9 15 10.34 15 12C15 13.66 13.66 15 12 15C10.34 15 9 13.66 9 12C9 10.34 10.34 9 12 9M17.5 6.5C16.95 6.5 16.5 6.95 16.5 7.5C16.5 8.05 16.95 8.5 17.5 8.5C18.05 8.5 18.5 8.05 18.5 7.5C18.5 6.95 18.05 6.5 17.5 6.5Z"/>
-  </svg>
-</span>
-</div>
-<div>
-<div class="text-xl font-semibold text-on-surface-variant">
-    <button class="text-primary font-medium" onclick="window.open('https://www.instagram.com/sim_268__/', '_blank')">Instagram</button>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="bg-surface-container-low p-8 md:p-12 rounded-xl">
-<form id="contactForm" class="space-y-6">
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-
-<div class="space-y-2">
-<label class="text-xs font-semibold uppercase tracking-widest text-on-surface-variant">Name</label>
-<input id="name" name="name"
-class="w-full bg-transparent border-0 border-b border-outline-variant/40 focus:ring-0 focus:border-primary px-0 py-2 transition-all placeholder:text-outline-variant/60"
-placeholder="Your Name"
-type="text"/>
-</div>
-
-<div class="space-y-2">
-<label class="text-xs font-semibold uppercase tracking-widest text-on-surface-variant">Email</label>
-<input id="email" name="email"
-class="w-full bg-transparent border-0 border-b border-outline-variant/40 focus:ring-0 focus:border-primary px-0 py-2 transition-all placeholder:text-outline-variant/60"
-placeholder="your@email.com"
-type="email"/>
-</div>
-
-</div>
-
-<div class="space-y-2">
-<label class="text-xs font-semibold uppercase tracking-widest text-on-surface-variant">Subject</label>
-<input id="subject" name="subject"
-class="w-full bg-transparent border-0 border-b border-outline-variant/40 focus:ring-0 focus:border-primary px-0 py-2 transition-all placeholder:text-outline-variant/60"
-placeholder="Internship / Collaboration / Other"
-type="text"/>
-</div>
-
-<div class="space-y-2">
-<label class="text-xs font-semibold uppercase tracking-widest text-on-surface-variant">Message</label>
-<textarea id="message" name="message"
-class="w-full bg-transparent border-0 border-b border-outline-variant/40 focus:ring-0 focus:border-primary px-0 py-2 transition-all placeholder:text-outline-variant/60"
-placeholder="How can I help you?"
-rows="4"></textarea>
-</div>
-
-<button type="submit"
-class="w-full bg-primary text-on-primary py-4 rounded-md font-medium hover:bg-primary-dim transition-all shadow-md">
-Send Message
-</button>
-
+<form id="contactForm">
+<div><label for="name">Name</label><input id="name" name="name" required/></div>
+<div><label for="email">Email</label><input id="email" name="email" type="email" required/></div>
+<div><label for="subject">Subject</label><input id="subject" name="subject" placeholder="Internship, collaboration or other"/></div>
+<div><label for="message">Message</label><textarea id="message" name="message" rows="4" required></textarea></div>
+<button class="btn" type="submit">Send message</button>
 </form>
-</div>
-</div>
-</div>
-</section>
+</div></section>
 
-<!-- Footer -->
-<footer class="bg-slate-100 dark:bg-slate-900 w-full py-12 px-8">
-<div class="flex flex-col md:flex-row justify-between items-center max-w-7xl mx-auto border-t border-slate-200 dark:border-slate-800 pt-8">
-<div class="mb-8 md:mb-0 space-y-2">
-<div class="font-serif text-xl text-slate-800 dark:text-slate-200">Shaik Irfan Mohiddin</div>
-<div class="font-sans text-sm tracking-wide text-slate-600 dark:text-slate-400">© 2026 Shaik Irfan Mohiddin. All rights reserved.</div>
+<footer><div class="wrap"><span>© 2026 Shaik Irfan Mohiddin</span><span><a href="https://github.com/irfanmohiddin" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:irfanloyola2019@gmail.com">Email</a></span></div></footer>
+
+<div id="modal" class="glass" hidden role="dialog" aria-modal="true" aria-labelledby="mt">
+<div class="gb"><div class="gh"><b id="mt">Certificate</b><div><a id="ml" href="#" target="_blank" rel="noopener">Open in Drive</a><button id="mx">Close</button></div></div>
+<iframe id="mf" title="Certificate preview" allow="autoplay"></iframe></div></div>
+
+<div id="pmodal" class="glass" hidden role="dialog" aria-modal="true" aria-labelledby="pt">
+<div class="gb"><div class="gh"><b id="pt">All projects</b><div><button id="px">Close</button></div></div>
+<div class="gs"><p style="padding:0 0 4px;opacity:.75;font-size:15px">SRMAP NAV is featured on the page. Here are the rest.</p>
+<article class="pj">
+<div class="pi"><img src="new_crop.jpg" alt="Smart Crop Advisory System interface" loading="lazy"/></div>
+<div>
+<span class="tag">Python, Flask, scikit-learn, OpenWeatherMap API</span>
+<h3>Smart Crop Advisory System</h3>
+<p>Recommends the best crop to grow from soil values (N, P, K, pH) and live weather.</p>
+<div class="cs">
+<div><b>Model</b><span>Random Forest Classifier trained on 2,200+ records across 22 crops.</span></div>
+<div><b>Inputs</b><span>Two modes: manual soil entry, or a city name that pulls real-time weather.</span></div>
+<div><b>Output</b><span>Top-3 predictions with confidence probabilities and feature importance charts.</span></div>
 </div>
-<div class="flex space-x-8 font-sans text-sm tracking-wide text-slate-600 dark:text-slate-400">
-<a class="text-2xl hover:text-slate-800 dark:hover:text-slate-200 transition-colors" href="https://github.com/irfanmohiddin" target="_blank">GitHub</a>
-<a class="text-2xl hover:text-slate-800 dark:hover:text-slate-200 transition-colors" href="mailto:irfanloyola2019@gmail.com">Email</a>
+<a class="btn alt" href="https://github.com/irfanmohiddin/Smart-Crop-Advisory-System" target="_blank" rel="noopener">View on GitHub</a>
 </div>
+</article>
+
+
+
+<article class="pj">
+<div class="pi"><img src="quiz.jpg" alt="Online Quiz Management System" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'Quiz Management System'}))"/></div>
+<div>
+<span class="tag">MERN Stack, JWT, bcrypt, Helmet.js</span>
+<h3>Online Quiz Management System</h3>
+<p>A full-stack quiz platform for admins, lecturers and students.</p>
+<div class="cs">
+<div><b>Access</b><span>Role-based access control for Admin, Lecturer and Student users with JWT authentication.</span></div>
+<div><b>APIs</b><span>REST APIs for quiz creation, timed assessments, automated scoring and secure MongoDB storage.</span></div>
+<div><b>Security</b><span>JWT, bcrypt, Helmet.js, CORS and rate limiting.</span></div>
 </div>
-</footer>
-</body>
+<a class="btn alt" href="https://github.com/irfanmohiddin" target="_blank" rel="noopener">View on GitHub</a>
+</div>
+</article>
+
+<article class="pj">
+<div class="pi"><img src="elder.jpg" alt="Elder Care Support Portal interface" loading="lazy"/></div>
+<div>
+<span class="tag">Node.js, Express.js, MongoDB, SendGrid API</span>
+<h3>Elder Care Support Portal</h3>
+<p>Connects elderly users with volunteers for real-time service requests.</p>
+<div class="cs">
+<div><b>Access</b><span>Role-based access for elders and volunteers, with request tracking.</span></div>
+<div><b>Security</b><span>Email OTP authentication through the SendGrid API.</span></div>
+<div><b>Data</b><span>MongoDB CRUD operations and a volunteer badge system.</span></div>
+</div>
+<a class="btn alt" href="https://github.com/irfanmohiddin/eldercareportal" target="_blank" rel="noopener">View on GitHub</a>
+</div>
+</article>
+</div></div></div>
+
 <script>
-document.addEventListener("DOMContentLoaded", function(){
-
-const scriptURL = "https://script.google.com/macros/s/AKfycbyDZkSnnHSc3XjsH2DWYFEoYnrezOukMS66edWzE5jVRblpXDKjjmiJZyZQcwDu78iF0w/exec";
-
-const form = document.getElementById("contactForm");
-
-form.addEventListener("submit", function(e){
-e.preventDefault();
-
-const formData = new FormData(form);
-
-fetch(scriptURL, {
-method: "POST",
-body: formData
-})
-.then(response => {
-alert("Message sent successfully!");
-form.reset();
-})
-.catch(error => {
-alert("Error sending message");
-console.error(error);
+// nav, progress, scroll spy
+const links=document.getElementById('links');
+document.getElementById('mb').onclick=()=>links.classList.toggle('open');
+links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
+const secs=[...document.querySelectorAll('section[id]')];
+addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  document.getElementById('bar').style.width=(scrollY/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let cur='';secs.forEach(s=>{if(scrollY>=s.offsetTop-160)cur=s.id});
+  links.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+cur));
 });
 
+// live crop demo: nearest-prototype model with softmax confidence
+const F=[['Nitrogen','N',0,140,60],['Phosphorus','P',5,145,50],['Potassium','K',5,205,40],['Temp °C','T',8,44,24],['Soil pH','pH',3.5,9.9,6.5],['Rain mm','R',20,300,120]];
+const SC=[140,140,200,35,6,280];
+const C={Rice:[80,48,40,23,6.4,236],Maize:[78,48,20,22,6.2,85],Chickpea:[40,68,80,19,7.3,80],Cotton:[118,46,20,24,6.9,80],Banana:[100,82,50,27,6,105],Apple:[21,134,200,22,5.9,113],Coffee:[101,28,30,25,6.8,158],Mango:[20,28,30,31,5.8,95]};
+const box=document.getElementById('sliders'),out=document.getElementById('out'),v=F.map(f=>f[4]);
+F.forEach((f,i)=>{
+  const d=document.createElement('div');d.className='sl';
+  d.innerHTML=`<label for="s${i}" style="margin:0">${f[0]}</label><input id="s${i}" type="range" min="${f[2]}" max="${f[3]}" step="${f[3]-f[2]>50?1:.1}" value="${f[4]}"/><output>${f[4]}</output>`;
+  const r=d.querySelector('input'),o=d.querySelector('output');
+  r.oninput=()=>{v[i]=+r.value;o.textContent=r.value;run()};
+  box.appendChild(d);
+});
+function run(){
+  const s=Object.entries(C).map(([n,p])=>[n,Math.exp(-30*p.reduce((a,x,i)=>a+((x-v[i])/SC[i])**2,0))]);
+  const t=s.reduce((a,b)=>a+b[1],0)||1;
+  const top=s.map(([n,x])=>[n,x/t]).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  out.innerHTML=top.map(([n,p])=>`<div class="pb"><span>${n}</span><i><b style="width:${(p*100).toFixed(0)}%"></b></i><span>${(p*100).toFixed(0)}%</span></div>`).join('');
+}
+run();
+
+// tabs
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  ['p1','p2'].forEach(id=>document.getElementById(id).hidden=id!==b.dataset.t);
 });
 
+// route finder: Dijkstra on an illustrative campus graph
+const N={'Main Gate':[30,100],'Admin':[95,38],'Library':[120,104],'Academic':[205,44],'Canteen':[175,160],'Hostel':[272,112],'Ground':[245,172]};
+const E=[['Main Gate','Admin'],['Main Gate','Library'],['Admin','Library'],['Admin','Academic'],['Library','Academic'],['Library','Canteen'],['Academic','Hostel'],['Canteen','Hostel'],['Canteen','Ground'],['Hostel','Ground']]
+  .map(([a,b])=>[a,b,Math.round(Math.hypot(N[a][0]-N[b][0],N[a][1]-N[b][1])*3)]);
+const fr=document.getElementById('from'),to=document.getElementById('to'),map=document.getElementById('map'),rout=document.getElementById('rout');
+Object.keys(N).forEach(n=>{fr.add(new Option(n,n));to.add(new Option(n,n))});fr.value='Main Gate';to.value='Hostel';
+function dij(a,b){
+  const d={},p={},q=new Set(Object.keys(N));Object.keys(N).forEach(n=>d[n]=Infinity);d[a]=0;
+  while(q.size){let u=[...q].reduce((x,y)=>d[x]<d[y]?x:y);q.delete(u);if(u===b)break;
+    E.forEach(([x,y,w])=>{const v=x===u?y:y===u?x:null;if(v&&q.has(v)&&d[u]+w<d[v]){d[v]=d[u]+w;p[v]=u}})}
+  const path=[b];while(path[0]!==a&&p[path[0]])path.unshift(p[path[0]]);return[path,d[b]];
+}
+let raf,showW=false;
+const wt=(a,b)=>(E.find(e=>(e[0]===a&&e[1]===b)||(e[0]===b&&e[1]===a))||[0,0,0])[2];
+function route(){
+  const[path,dist]=dij(fr.value,to.value),on=new Set(path);
+  const hot=(x,y)=>{const i=path.indexOf(x),j=path.indexOf(y);return i>=0&&j>=0&&Math.abs(i-j)===1};
+  map.innerHTML=E.map(([x,y,w])=>`<line class="e ${hot(x,y)?'on':''}" x1="${N[x][0]}" y1="${N[x][1]}" x2="${N[y][0]}" y2="${N[y][1]}"/>`+(showW?`<text x="${(N[x][0]+N[y][0])/2}" y="${(N[x][1]+N[y][1])/2-3}" text-anchor="middle" style="font-size:8px;fill:var(--mute)">${w}</text>`:'')).join('')+
+    Object.entries(N).map(([n,[x,y]])=>`<circle class="nd ${on.has(n)?'on':''}" cx="${x}" cy="${y}" r="6"/><text x="${x}" y="${y-11}" text-anchor="middle">${n}</text><circle data-n="${n}" cx="${x}" cy="${y}" r="15" fill="transparent"><title>${n}</title></circle>`).join('')+
+    '<circle id="dot" r="5" fill="var(--acc)" opacity="0"/>';
+  rout.innerHTML=fr.value===to.value?'Pick two different places.':`<b>${Math.round(dist/80)||1} min walk, about ${dist} m</b> (illustrative)<ol class="stp">${path.slice(1).map((n,i)=>`<li>${path[i]} to ${n}, ${wt(path[i],n)} m</li>`).join('')}</ol>`;
+}
+let pick=0;
+map.onclick=e=>{let n=e.target.dataset.n;
+  if(!n){const r=map.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*300,y=(e.clientY-r.top)/r.height*190;
+    n=Object.keys(N).reduce((a,b)=>Math.hypot(N[a][0]-x,N[a][1]-y)<Math.hypot(N[b][0]-x,N[b][1]-y)?a:b)}
+  (pick++%2?to:fr).value=n;route()};
+document.getElementById('swap').onclick=()=>{[fr.value,to.value]=[to.value,fr.value];route()};
+document.getElementById('wt').onchange=e=>{showW=e.target.checked;route()};
+document.getElementById('walk').onclick=()=>{
+  if(fr.value===to.value)return;
+  const pts=dij(fr.value,to.value)[0].map(n=>N[n]),dot=document.getElementById('dot'),quick=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let seg=0,t0=null;cancelAnimationFrame(raf);dot.setAttribute('opacity',1);
+  const go=ts=>{
+    if(t0===null)t0=ts;let k=quick?1:(ts-t0)/700;
+    if(k>=1){seg++;t0=ts;k=0}
+    if(seg>=pts.length-1){dot.setAttribute('cx',pts[seg][0]);dot.setAttribute('cy',pts[seg][1]);return}
+    const a=pts[seg],b=pts[seg+1];dot.setAttribute('cx',a[0]+(b[0]-a[0])*k);dot.setAttribute('cy',a[1]+(b[1]-a[1])*k);
+    raf=requestAnimationFrame(go)};
+  raf=requestAnimationFrame(go);
+};
+fr.onchange=to.onchange=route;route();
+
+// certificate popup
+const modal=document.getElementById('modal'),mf=document.getElementById('mf');let lastBtn;
+function closeM(){modal.hidden=true;mf.src='about:blank';document.body.style.overflow='';lastBtn&&lastBtn.focus()}
+document.querySelectorAll('.cert').forEach(b=>b.onclick=()=>{
+  lastBtn=b;const id=b.dataset.id;
+  document.getElementById('mt').textContent=b.dataset.title;
+  document.getElementById('ml').href=`https://drive.google.com/file/d/${id}/view`;
+  mf.src=`https://drive.google.com/file/d/${id}/preview`;
+  modal.hidden=false;document.body.style.overflow='hidden';document.getElementById('mx').focus();
+});
+document.getElementById('mx').onclick=closeM;
+modal.onclick=e=>{if(e.target===modal)closeM()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeM()});
+
+// all-projects popup
+const pm=document.getElementById('pmodal'),allp=document.getElementById('allp');
+function closeP(){pm.hidden=true;document.body.style.overflow='';allp.focus()}
+allp.onclick=()=>{pm.hidden=false;document.body.style.overflow='hidden';pm.querySelector('.gs').scrollTop=0;document.getElementById('px').focus()};
+document.getElementById('px').onclick=closeP;
+pm.onclick=e=>{if(e.target===pm)closeP()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!pm.hidden)closeP()});
+
+// contact form
+document.getElementById('contactForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  fetch("https://script.google.com/macros/s/AKfycbyDZkSnnHSc3XjsH2DWYFEoYnrezOukMS66edWzE5jVRblpXDKjjmiJZyZQcwDu78iF0w/exec",{method:"POST",body:new FormData(this)})
+    .then(()=>{alert("Message sent successfully!");this.reset()})
+    .catch(err=>{alert("Error sending message");console.error(err)});
 });
 </script>
+</body>
 </html>
