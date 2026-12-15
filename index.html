@@ -251,7 +251,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 <div><label for="email">Email</label><input id="email" name="email" type="email" required/></div>
 <div><label for="subject">Subject</label><input id="subject" name="subject" placeholder="Internship, collaboration or other"/></div>
 <div><label for="message">Message</label><textarea id="message" name="message" rows="4" required></textarea></div>
-<button class="btn" type="submit">Send message</button>
+<button class="btn" type="submit" id="sendBtn">Send message</button>
+<p id="fs" role="status" style="color:var(--mute);font-size:15px;min-height:1.5em"></p>
 </form>
 </div></section>
 
@@ -463,9 +464,16 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!pm.hidden)closeP()});
 // contact form
 document.getElementById('contactForm').addEventListener('submit',function(e){
   e.preventDefault();
-  fetch("https://script.google.com/macros/s/AKfycbyDZkSnnHSc3XjsH2DWYFEoYnrezOukMS66edWzE5jVRblpXDKjjmiJZyZQcwDu78iF0w/exec",{method:"POST",body:new FormData(this)})
-    .then(()=>{alert("Message sent successfully!");this.reset()})
-    .catch(err=>{alert("Error sending message");console.error(err)});
+  const f=this,btn=document.getElementById('sendBtn'),st=document.getElementById('fs'),d=new FormData(f);
+  btn.disabled=true;btn.textContent='Sending...';st.textContent='';
+  // no-cors: Google Apps Script does not send CORS headers, so the browser hides its reply even when the message arrives
+  fetch("https://script.google.com/macros/s/AKfycbyXeVqzLb86w3O06JIzzULSbdXGPIfSlrgCE4ChwKdPZTPRHev_CQyD9PTcIC7KrFmvbg/exec",{method:"POST",mode:"no-cors",body:d})
+    .then(()=>{st.textContent='Thanks! Your message was sent. I will reply soon.';f.reset()})
+    .catch(()=>{
+      const m='mailto:irfanloyola2019@gmail.com?subject='+encodeURIComponent(d.get('subject')||'Portfolio message')+'&body='+encodeURIComponent((d.get('message')||'')+'\n\nFrom: '+(d.get('name')||'')+' ('+(d.get('email')||'')+')');
+      st.innerHTML='';const a=document.createElement('a');a.href=m;a.textContent='Click here to send it by email instead.';a.style.color='var(--acc)';st.append('Could not reach the form service. ',a);
+    })
+    .finally(()=>{btn.disabled=false;btn.textContent='Send message'});
 });
 </script>
 </body>
